@@ -1,8 +1,12 @@
 # Hosting on Cloudflare Workers (OpenNext)
 
-The site builds as a Cloudflare Worker with [OpenNext](https://opennext.js.org/cloudflare).
-The Vercel build is unchanged: everything Cloudflare-specific is gated behind
-`BUILD_TARGET=cloudflare`, which only the `cf:*` scripts set.
+hocke.ca runs as a Cloudflare Worker built with [OpenNext](https://opennext.js.org/cloudflare).
+Production deploys are manual: run `npm run cf:deploy` from a checkout of `main`. Pushing to
+GitHub does not deploy to Cloudflare.
+
+The Vercel build is kept as a fallback and is unchanged: everything Cloudflare-specific is
+gated behind `BUILD_TARGET=cloudflare`, which only the `cf:*` scripts set. See
+[Going back to Vercel](#going-back-to-vercel).
 
 ## Commands
 
@@ -28,8 +32,9 @@ npm run cf:deploy    # build, strip baked-in .env values, deploy to Cloudflare
    `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `FORUM_ENV`, `FORUM_GRAPHQL_API_ID`,
    `GIPHY_API_KEY`, `TENOR_API_KEY`.
 3. `npm run cf:deploy`. The site is then live at `https://nextjs-hockey.<subdomain>.workers.dev`.
-4. Point hocke.ca at it: Workers & Pages → nextjs-hockey → Settings → Domains & Routes →
-   Add custom domain. The hocke.ca DNS zone must be on Cloudflare for this.
+4. The `routes` block in `wrangler.jsonc` attaches `hocke.ca` and `www.hocke.ca` as custom
+   domains on every deploy, so the site goes live on them straight away. The hocke.ca DNS
+   zone must be on Cloudflare, and any existing A/CNAME records for those names deleted first.
 
 Instead of deploying from a laptop you can connect the GitHub repo in the dashboard
 (Workers Builds) with build command `npm run cf:build` and deploy command
@@ -75,3 +80,22 @@ same URL plus `?sslmode=disable`, for the same CA reason.
   check Workers Logs after the first deploy. Workers Paid ($5/month) raises the limit.
 - **Requests:** the Free plan allows 100,000 worker requests a day. HTML pages, `_next/data`
   JSON, API routes and `/monitoring` count; `/_next/static` and `public/` files don't.
+
+## Keeping request counts down
+
+- Content links use `<Link prefetch={false}>`. Only the main nav in `components/header.js`
+  keeps viewport prefetch.
+- The sitemap lists players with 100+ games (`MIN_SITEMAP_GAMES` in `lib/player-data.js`)
+  and only the latest fantasy season, and leaves out the draft-by-team pages. Pages not in
+  the sitemap still work; crawlers just find them through links.
+
+## Going back to Vercel
+
+Nothing needs to change in the code: a normal `npm run build` (what Vercel runs) leaves
+`BUILD_TARGET` unset, so server-side Sentry and Vercel cron monitors stay on.
+
+1. Make sure the Vercel project still has its environment variables, then deploy `main`.
+2. Remove the hocke.ca and www.hocke.ca custom domains from the worker (Workers & Pages →
+   nextjs-hockey → Settings → Domains & Routes) and delete the `routes` block from
+   `wrangler.jsonc`, or the next `cf:deploy` attaches them again.
+3. Point the DNS records back at Vercel as its domain settings describe.

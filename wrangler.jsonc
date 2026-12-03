@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	// Built by `npm run preview` / `npm run deploy` (opennextjs-cloudflare build).
+	// Built by `npm run cf:build` (also run by cf:preview and cf:deploy).
 	"main": ".open-next/worker.js",
 	"name": "nextjs-hockey",
 	"compatibility_date": "2026-11-23",
