@@ -12,11 +12,11 @@ npm run build    # Production build
 npm run start    # Start production server
 npm run lint     # Run ESLint
 npm run cf:preview  # Build the Cloudflare worker and run it locally (localhost:8787)
-npm run cf:deploy   # Build and deploy to Cloudflare (production)
+npm run cf:deploy   # Build and deploy to Cloudflare (CI does this on push to main)
 ```
 
 ## Hosting
-Production runs on **Cloudflare Workers** (OpenNext), deployed by hand with `npm run cf:deploy`.
+Production runs on **Cloudflare Workers** (OpenNext). Every push to `main` deploys it via GitHub Actions (`.github/workflows/cloudflare.yml`); PRs run the same build as a check.
 Cloudflare-only code is gated on `BUILD_TARGET=cloudflare`; the Vercel build is kept working as
 a fallback, so don't break `npm run build`. Details: [docs/cloudflare.md](docs/cloudflare.md).
 
