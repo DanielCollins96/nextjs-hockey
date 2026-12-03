@@ -22,7 +22,7 @@ export default function TeamBoardPreview({ abbreviation, teamName }) {
     <section className="mt-4 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{teamName} board</h2>
-        <Link href={`/forum/b/${boardId}`} className="text-sm font-medium text-blue-700 hover:underline dark:text-blue-300">
+        <Link prefetch={false} href={`/forum/b/${boardId}`} className="text-sm font-medium text-blue-700 hover:underline dark:text-blue-300">
           Open board
         </Link>
       </div>
@@ -38,7 +38,7 @@ export default function TeamBoardPreview({ abbreviation, teamName }) {
       <ul className="mt-3 divide-y divide-gray-100 dark:divide-gray-700">
         {threads.map((thread) => (
           <li key={thread.id} className="py-2">
-            <Link href={threadPath({ ...thread, number: thread.number || numbersQuery.data?.[thread.id] })} className="font-medium text-gray-900 hover:text-blue-700 dark:text-gray-100 dark:hover:text-blue-300">
+            <Link prefetch={false} href={threadPath({ ...thread, number: thread.number || numbersQuery.data?.[thread.id] })} className="font-medium text-gray-900 hover:text-blue-700 dark:text-gray-100 dark:hover:text-blue-300">
               {thread.title}
             </Link>
             <p className="text-xs text-gray-500 dark:text-gray-400">

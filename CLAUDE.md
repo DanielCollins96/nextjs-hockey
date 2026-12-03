@@ -11,7 +11,14 @@ npm run dev      # Start development server (localhost:3000)
 npm run build    # Production build
 npm run start    # Start production server
 npm run lint     # Run ESLint
+npm run cf:preview  # Build the Cloudflare worker and run it locally (localhost:8787)
+npm run cf:deploy   # Build and deploy to Cloudflare (production)
 ```
+
+## Hosting
+Production runs on **Cloudflare Workers** (OpenNext), deployed by hand with `npm run cf:deploy`.
+Cloudflare-only code is gated on `BUILD_TARGET=cloudflare`; the Vercel build is kept working as
+a fallback, so don't break `npm run build`. Details: [docs/cloudflare.md](docs/cloudflare.md).
 
 ## Project Structure
 ```

@@ -1,4 +1,3 @@
-import { withAuthenticator, AmplifySignUp, AmplifySignIn } from '@aws-amplify/ui-react'
 import { useForm } from "react-hook-form";
 import Link from 'next/link'
 import { useRouter } from 'next/router'

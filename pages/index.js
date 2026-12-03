@@ -54,7 +54,7 @@ export default function Home() {
 
 function DashboardLink({href, label}) {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       className="rounded-md border border-gray-200 bg-white px-3 py-3 text-center text-sm font-semibold text-gray-900 shadow-sm transition hover:border-blue-300 hover:text-blue-700 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:hover:border-blue-500 dark:hover:text-blue-300"
     >

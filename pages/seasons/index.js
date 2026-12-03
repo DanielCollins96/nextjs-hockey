@@ -204,7 +204,7 @@ function TeamCell({ row }) {
 
   if (name && id) {
     return (
-      <Link href={teamUrl(name, id)} className={className} title={name}>
+      <Link prefetch={false} href={teamUrl(name, id)} className={className} title={name}>
         {label}
       </Link>
     );
@@ -234,7 +234,7 @@ function playerCell(cupWinnerIds) {
 
     return (
       <span className="flex min-w-0 max-w-full items-center gap-1">
-        <Link href={playerUrl(row.original.player_name, row.original.playerId)} className={`${linkClass} truncate`} title={row.original.player_name}>
+        <Link prefetch={false} href={playerUrl(row.original.player_name, row.original.playerId)} className={`${linkClass} truncate`} title={row.original.player_name}>
           {row.original.player_name}
         </Link>
         {wonCup ? <CupMark /> : null}
@@ -255,7 +255,7 @@ function WinnerList({ winners }) {
     <span key={`${winner.playerId || winner.player_name}-${index}`}>
       {index > 0 ? ", " : ""}
       {winner.playerId ? (
-        <Link href={playerUrl(winner.player_name, winner.playerId)} className={linkClass}>
+        <Link prefetch={false} href={playerUrl(winner.player_name, winner.playerId)} className={linkClass}>
           {winner.player_name}
         </Link>
       ) : (
@@ -620,7 +620,7 @@ export default function Seasons({
                       <FaTrophy className="h-5 w-5 text-amber-500 dark:text-amber-300" aria-hidden="true" />
                     )}
                     {cupChampion.id && cupChampion.name ? (
-                      <Link
+                      <Link prefetch={false}
                         href={teamUrl(cupChampion.name, cupChampion.id)}
                         className={`${linkClass} text-sm font-semibold`}
                       >

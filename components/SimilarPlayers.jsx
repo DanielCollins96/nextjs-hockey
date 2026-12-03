@@ -122,7 +122,7 @@ function CompareAction({
   }
 
   return (
-    <Link
+    <Link prefetch={false}
       href={
         playerName && playerId
           ? comparePlayersUrl(playerName, playerId, player.name, player.id)
@@ -232,7 +232,7 @@ export default function SimilarPlayers({
                     {content}
                   </button>
                 ) : (
-                  <Link href={player.href || playerUrl(player.name, player.id)} className={chipClassName}>
+                  <Link prefetch={false} href={player.href || playerUrl(player.name, player.id)} className={chipClassName}>
                     {content}
                   </Link>
                 )}
@@ -252,7 +252,7 @@ export default function SimilarPlayers({
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   <Headshot id={player.id} name={player.name} sizeClassName="h-11 w-11 sm:h-12 sm:w-12" />
                   <div className="min-w-0 flex-1">
-                    <Link
+                    <Link prefetch={false}
                       href={player.href || playerUrl(player.name, player.id)}
                       className="block truncate font-semibold text-slate-950 hover:underline dark:text-white"
                     >

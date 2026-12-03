@@ -9,7 +9,7 @@ export default function DisplayNameForm({ identity, compact = false }) {
   if (!identity.user) {
     return (
       <p className="text-sm text-gray-600 dark:text-gray-300">
-        <Link href="/login" className="font-semibold text-blue-700 hover:underline dark:text-blue-300">
+        <Link prefetch={false} href="/login" className="font-semibold text-blue-700 hover:underline dark:text-blue-300">
           Log in
         </Link>{" "}
         to post.

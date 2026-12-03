@@ -1,3 +1,8 @@
+// `npm run cf:build` sets BUILD_TARGET=cloudflare. Sentry's Node server SDK
+// (OpenTelemetry and friends) mostly doesn't run under Cloudflare's workerd and
+// adds ~3 MB to the worker, so Cloudflare builds report browser errors only.
+const isCloudflareBuild = process.env.BUILD_TARGET === 'cloudflare';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: __dirname,
@@ -11,6 +16,11 @@ const nextConfig = {
         pathname: '/**',
       },
     ],
+  },
+  // Inlined at build time, so the server Sentry imports in instrumentation.js
+  // are dropped from Cloudflare bundles rather than skipped at runtime.
+  env: {
+    SENTRY_SERVER_ENABLED: isCloudflareBuild ? 'false' : 'true',
   },
 }
 
@@ -51,6 +61,13 @@ module.exports = withSentryConfig(
     // See the following for more information:
     // https://docs.sentry.io/product/crons/
     // https://vercel.com/docs/cron-jobs
-    automaticVercelMonitors: true,
+    automaticVercelMonitors: !isCloudflareBuild,
+
+    webpack: {
+      // Without the server SDK there is nothing for the page and API wrappers to report to.
+      autoInstrumentServerFunctions: !isCloudflareBuild,
+      autoInstrumentMiddleware: !isCloudflareBuild,
+      autoInstrumentAppDirectory: !isCloudflareBuild,
+    },
   }
 );

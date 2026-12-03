@@ -68,7 +68,7 @@ const Header = () => {
             </div>
             <div className="hidden flex-shrink-0 md:block">
               {!user ? (
-                <Link
+                <Link prefetch={false}
                   href="/login"
                   className="inline-flex justify-center w-full px-4 py-2 text-md font-bold text-white bg-black border border-gray-400 rounded-md bg-opacity-50 tracking-wider hover:bg-opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75"
                 >
@@ -123,6 +123,7 @@ const Header = () => {
           <ul className="flex flex-col p-3 space-y-2">
             {navItems.map((item) => (
               <li key={item.href}>
+                {/* The site's main sections keep viewport prefetch so top-level navigation stays instant. */}
                 <Link
                   href={item.href}
                   onClick={() => setSidebarOpen(false)}
@@ -135,7 +136,7 @@ const Header = () => {
             ))}
             {!user ? (
               <li className="pt-2 md:hidden">
-                <Link
+                <Link prefetch={false}
                   href="/login"
                   className="inline-flex justify-center w-full px-4 py-2 text-md font-bold text-white bg-black border border-gray-400 rounded-md bg-opacity-50 tracking-wider hover:bg-opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75"
                   onClick={() => setSidebarOpen(false)}

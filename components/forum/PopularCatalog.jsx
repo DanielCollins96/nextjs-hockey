@@ -62,7 +62,7 @@ export default function PopularCatalog({ threads }) {
           const score = thread.score || 0;
           return (
             <li key={thread.id} className="min-w-0">
-              <Link
+              <Link prefetch={false}
                 href={threadPath(thread, { feed: "popular" })}
                 className="group flex h-full items-stretch gap-2 overflow-hidden rounded-md border border-gray-200 bg-white p-2 hover:border-blue-400 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-blue-500"
               >

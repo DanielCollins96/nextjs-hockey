@@ -21,7 +21,7 @@ export default function Drafts({ draftYears, draftTeams, view }) {
       />
 
       <div className="mb-4 inline-flex rounded-lg border border-slate-200 bg-white p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-        <Link
+        <Link prefetch={false}
           href="/drafts"
           aria-current={!isTeamsView ? 'page' : undefined}
           className={[
@@ -33,7 +33,7 @@ export default function Drafts({ draftYears, draftTeams, view }) {
         >
           By year
         </Link>
-        <Link
+        <Link prefetch={false}
           href="/drafts?view=teams"
           aria-current={isTeamsView ? 'page' : undefined}
           className={[

@@ -320,7 +320,7 @@ export default function TeamPage({
         size: 150,
         cell: (props) =>
           props.row.original?.playerId ? (
-            <Link
+            <Link prefetch={false}
               href={playerUrl(props.row.original.fullName, props.row.original.playerId)}
               className="hover:text-blue-700 visited:text-purple-700 dark:visited:text-purple-300"
             >
@@ -560,7 +560,7 @@ export default function TeamPage({
         size: 150,
         cell: (props) =>
           props.row.original?.playerId ? (
-            <Link
+            <Link prefetch={false}
               href={playerUrl(props.row.original.fullName, props.row.original.playerId)}
               className="hover:text-blue-700 visited:text-purple-700 dark:visited:text-purple-300"
             >
@@ -837,7 +837,7 @@ export default function TeamPage({
         size: 150,
         cell: (props) =>
           props.row.original?.playerId ? (
-            <Link
+            <Link prefetch={false}
               href={playerUrl(props.row.original.fullName, props.row.original.playerId)}
               className="hover:text-blue-700 visited:text-purple-700 dark:visited:text-purple-300"
             >
@@ -909,7 +909,7 @@ export default function TeamPage({
           if (!teamPageId || !season) return seasonLabel;
 
           return (
-            <Link
+            <Link prefetch={false}
               href={`${teamUrl(teamName, teamPageId)}?season=${encodeURIComponent(season)}`}
               className="font-medium text-slate-800 hover:text-blue-700 dark:text-slate-100 dark:hover:text-blue-300"
             >

@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import { Auth } from 'aws-amplify';
+import { Auth } from '@aws-amplify/auth';
 import { useForm } from "react-hook-form";
 import { UseAuth } from '../contexts/Auth';
 import { useRouter } from 'next/router'

@@ -89,13 +89,13 @@ export default function PlayerComparePage({ people = [], ids = [], canonicalPath
       <main className="mx-auto max-w-7xl px-2 py-3 sm:px-3">
         <div className="mb-4">
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            <Link href="/players" className="text-blue-700 hover:underline dark:text-blue-300">
+            <Link prefetch={false} href="/players" className="text-blue-700 hover:underline dark:text-blue-300">
               Players
             </Link>
             {players[0] && (
               <>
                 <span className="px-1.5">/</span>
-                <Link
+                <Link prefetch={false}
                   href={playerUrl(players[0].person.player_name, players[0].person.playerId)}
                   className="text-blue-700 hover:underline dark:text-blue-300"
                 >

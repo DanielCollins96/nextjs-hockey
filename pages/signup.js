@@ -2,7 +2,7 @@ import { useContext, useState } from 'react';
 import * as Yup from 'yup';
 import { useForm } from "react-hook-form";
 import { useRouter } from 'next/router';
-import { Auth } from 'aws-amplify';
+import { Auth } from '@aws-amplify/auth';
 import Link from 'next/link'
 import { FaSpinner } from "react-icons/fa";
 import { UseAuth } from '../contexts/Auth';
@@ -94,7 +94,7 @@ export default function Signup() {
             <button className="w-24 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
               {isSubmitting ? <FaSpinner className="h-6 animate-spin m-auto" /> : 'Submit'}
             </button>
-            <button className="inline-block align-baseline font- text-sm">Have an account? <Link href="/login" className="font-bold text-blue-600 hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200">Sign in</Link></button>
+            <button className="inline-block align-baseline font- text-sm">Have an account? <Link prefetch={false} href="/login" className="font-bold text-blue-600 hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200">Sign in</Link></button>
           </div>
         </form>
       </div>)

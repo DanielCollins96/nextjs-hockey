@@ -98,3 +98,8 @@ amplifytools.xcconfig
 .secret-*
 **.sample
 #amplify-do-not-edit-end
+
+# Cloudflare (OpenNext + Wrangler)
+.wrangler/
+.dev.vars*
+!.dev.vars.example

@@ -18,7 +18,7 @@ function CompactStrip({ threads, heading }) {
           const board = boardById(thread.boardSlug);
           return (
             <li key={thread.id} className="border-b border-gray-100 py-2 last:border-b-0 dark:border-gray-700">
-              <Link href={threadPath(thread)} className="block text-[13px] font-semibold leading-snug text-gray-900 hover:text-blue-700 dark:text-gray-100 dark:hover:text-blue-300">
+              <Link prefetch={false} href={threadPath(thread)} className="block text-[13px] font-semibold leading-snug text-gray-900 hover:text-blue-700 dark:text-gray-100 dark:hover:text-blue-300">
                 {thread.title}
               </Link>
               <p className="mt-0.5 text-[11px] leading-snug text-gray-500 dark:text-gray-400">
@@ -26,7 +26,7 @@ function CompactStrip({ threads, heading }) {
                 {" · "}
                 <ForumTime value={thread.lastActivityAt || thread.postedAt || thread.createdAt} />
               </p>
-              <Link href={`/forum/b/${thread.boardSlug}`} className="text-[11px] text-gray-600 underline decoration-gray-300 underline-offset-2 hover:text-blue-700 dark:text-gray-300 dark:hover:text-blue-300">
+              <Link prefetch={false} href={`/forum/b/${thread.boardSlug}`} className="text-[11px] text-gray-600 underline decoration-gray-300 underline-offset-2 hover:text-blue-700 dark:text-gray-300 dark:hover:text-blue-300">
                 {board?.title || "Forum"}
               </Link>
             </li>
@@ -52,7 +52,7 @@ export default function HotStrip({ threads, heading = "Latest posts", linkSearch
           const posts = postCount(thread);
           return (
             <li key={thread.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 py-3 first:pt-0 last:pb-0">
-              <Link href={threadPath(thread, linkSearch)} className="break-words font-semibold text-gray-900 hover:text-blue-700 dark:text-gray-100 dark:hover:text-blue-300">
+              <Link prefetch={false} href={threadPath(thread, linkSearch)} className="break-words font-semibold text-gray-900 hover:text-blue-700 dark:text-gray-100 dark:hover:text-blue-300">
                 {numbered ? <span className="mr-2 tabular-nums text-gray-500 dark:text-gray-400">{index + 1}</span> : null}
                 {thread.title}
               </Link>

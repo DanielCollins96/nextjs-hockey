@@ -90,7 +90,7 @@ function TeamDisplay({ team, score, shots, dbId, logo, isHome, isScheduled }) {
   return (
     <div className="flex flex-col items-center">
       {dbId ? (
-        <Link href={teamUrl(team, dbId)} className="hover:opacity-80 transition-opacity">
+        <Link prefetch={false} href={teamUrl(team, dbId)} className="hover:opacity-80 transition-opacity">
           {teamContent}
         </Link>
       ) : (
@@ -241,7 +241,7 @@ function ThreeStars({ threeStars }) {
       </h2>
       <div className="grid grid-cols-3 lg:grid-cols-1 gap-2">
         {threeStars.map((player) => (
-          <Link
+          <Link prefetch={false}
             key={`${player.star}-${player.player_id}`}
             href={playerUrl(player.player_name, player.player_id)}
             className="rounded-md border border-gray-200 dark:border-gray-700 px-2 py-2 text-center lg:text-left hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
@@ -274,7 +274,7 @@ export default function GamePage({ game, goals, penalties, threeStars }) {
     return (
       <div className="container mx-auto px-4 py-8 text-center">
         <h1 className="text-2xl font-bold dark:text-white">Game not found</h1>
-        <Link href="/games" className="text-blue-500 hover:underline mt-4 inline-block">
+        <Link prefetch={false} href="/games" className="text-blue-500 hover:underline mt-4 inline-block">
           Back to Games
         </Link>
       </div>
@@ -298,7 +298,7 @@ export default function GamePage({ game, goals, penalties, threeStars }) {
       />
 
       {/* Back link */}
-      <Link
+      <Link prefetch={false}
         href={`/games?date=${game.gameDate}`}
         className="text-blue-500 hover:underline mb-6 inline-block"
       >
