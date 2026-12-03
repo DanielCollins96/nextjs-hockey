@@ -20,7 +20,7 @@ function Step({ thread, label, current = false }) {
     return <span className={current ? className : "px-2 py-1 text-xs font-bold text-gray-400"}>{label}</span>;
   }
   return (
-    <Link href={threadPath(thread, POPULAR_SEARCH)} className={label === "Next" ? "rounded bg-blue-600 px-2 py-1 text-xs font-bold text-white hover:bg-blue-700" : className}>
+    <Link prefetch={false} href={threadPath(thread, POPULAR_SEARCH)} className={label === "Next" ? "rounded bg-blue-600 px-2 py-1 text-xs font-bold text-white hover:bg-blue-700" : className}>
       {label}
     </Link>
   );

@@ -8,10 +8,10 @@ export default function ResetVerification() {
             <div className="mt-8 w-full mx-3">
             <ResetPasswordForm />        
             <div className="flex flex-col gap-1 mt-6">
-                <Link href="/reset-password" className="underline hover:no-underline mb-2">
+                <Link prefetch={false} href="/reset-password" className="underline hover:no-underline mb-2">
                     Request a code
                 </Link>
-                <Link href="/login" className=" underline hover:no-underline">
+                <Link prefetch={false} href="/login" className=" underline hover:no-underline">
                     Back to login
                 </Link>
             </div> 

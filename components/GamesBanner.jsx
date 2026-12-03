@@ -91,7 +91,7 @@ function GameCard({ game, showCommentMeta = false, commentCount = 0 }) {
       {/* Away Team */}
       <div className="flex items-center justify-between mb-0.5">
         {awayTeamLink ? (
-          <Link
+          <Link prefetch={false}
             href={awayTeamLink}
             className="flex items-center gap-1 sm:gap-2 hover:opacity-70"
             onClick={(event) => event.stopPropagation()}
@@ -113,7 +113,7 @@ function GameCard({ game, showCommentMeta = false, commentCount = 0 }) {
       {/* Home Team */}
       <div className="flex items-center justify-between">
         {homeTeamLink ? (
-          <Link
+          <Link prefetch={false}
             href={homeTeamLink}
             className="flex items-center gap-1 sm:gap-2 hover:opacity-70"
             onClick={(event) => event.stopPropagation()}

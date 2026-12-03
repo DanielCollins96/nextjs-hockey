@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import {UseAuth} from "../contexts/Auth";
 import {useQuery} from "react-query";
-import {API, graphqlOperation} from "aws-amplify";
+import {API, graphqlOperation} from "@aws-amplify/api";
 import {Tab, Tabs, TabList, TabPanel} from "react-tabs";
 import toast from "react-hot-toast";
 import "react-tabs/style/react-tabs.css";

@@ -24,13 +24,13 @@ export default function ErrorView({ statusCode = 404 }) {
       </h1>
       <p className="mt-3 max-w-2xl text-gray-600 dark:text-gray-300">{description}</p>
       <div className="mt-5 grid max-w-xl gap-2 sm:grid-cols-3">
-        <Link href="/" className={linkClassName}>
+        <Link prefetch={false} href="/" className={linkClassName}>
           Home
         </Link>
-        <Link href="/teams" className={linkClassName}>
+        <Link prefetch={false} href="/teams" className={linkClassName}>
           Teams
         </Link>
-        <Link href="/players" className={linkClassName}>
+        <Link prefetch={false} href="/players" className={linkClassName}>
           Players
         </Link>
       </div>

@@ -102,7 +102,7 @@ export default function Drafts({id,draft,draftYears}) {
     {
       header: 'Team',
       accessorFn: d => d['teamAbbrev'],
-      cell: ({row}) => (<Link
+      cell: ({row}) => (<Link prefetch={false}
         href={draftTeamUrl(row.original.teamAbbrev, row.original.draftedByTeamId || row.original.teamId)}
         className=" hover:text-blue-700 visited:text-purple-800">{row.original.teamAbbrev}</Link>),
       size: 72,
@@ -110,7 +110,7 @@ export default function Drafts({id,draft,draftYears}) {
     {
       header: 'Player',
       accessorFn: d => d['playerName'],
-      cell: props => props.row.original?.playerId ? (<Link className='whitespace-nowrap' href={playerUrl(props.row.original.playerName, props.row.original.playerId)}>{props.row.original.playerName}</Link>) : (props.row.original.playerName),
+      cell: props => props.row.original?.playerId ? (<Link prefetch={false} className='whitespace-nowrap' href={playerUrl(props.row.original.playerName, props.row.original.playerId)}>{props.row.original.playerName}</Link>) : (props.row.original.playerName),
     },
     {
       header: 'Pos',
@@ -168,7 +168,7 @@ export default function Drafts({id,draft,draftYears}) {
           <div className="border-b border-slate-200 p-3 dark:border-slate-700">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <Link href="/drafts" className="text-sm font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
+                <Link prefetch={false} href="/drafts" className="text-sm font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
                   Draft archive
                 </Link>
                 <h1 className="mt-0.5 text-2xl font-bold text-slate-950 dark:text-white">

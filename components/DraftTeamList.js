@@ -7,7 +7,7 @@ function TeamLink({ team, currentTeamId, compact }) {
   const isCurrent = String(team.id) === String(currentTeamId)
 
   return (
-    <Link
+    <Link prefetch={false}
       href={draftTeamUrl(team.name || team.abbreviation, team.id)}
       aria-current={isCurrent ? 'page' : undefined}
       className={[

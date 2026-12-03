@@ -1,0 +1,42 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Built by `npm run preview` / `npm run deploy` (opennextjs-cloudflare build).
+	"main": ".open-next/worker.js",
+	"name": "nextjs-hockey",
+	"compatibility_date": "2026-11-23",
+	// nodejs_compat gives pg, the AWS SDK and Sentry the Node APIs they need, and
+	// copies vars and secrets onto process.env so lib/ code reads them unchanged.
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	// The worker serves JS, CSS and public/ files through this binding. The old
+	// attempt used the legacy [site] bucket instead, so no assets loaded.
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference used by OpenNext's caching; must match "name" above.
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "nextjs-hockey"
+		}
+	],
+	// Postgres goes through Hyperdrive (lib/db.js). Create it once, paste the id here,
+	// then uncomment. Steps in docs/cloudflare.md.
+	// "hyperdrive": [
+	// 	{
+	// 		"binding": "HYPERDRIVE",
+	// 		"id": "<HYPERDRIVE_ID>"
+	// 	}
+	// ],
+	// Cloudflare creates the DNS records and certificates for these. Any existing
+	// A/CNAME records for the same names must be deleted first.
+	"routes": [
+		{ "pattern": "hocke.ca", "custom_domain": true },
+		{ "pattern": "www.hocke.ca", "custom_domain": true }
+	],
+	"observability": {
+		"enabled": true
+	}
+	// Secrets (DB_PASS, AWS keys, ...) are set with `npx wrangler secret put NAME`,
+	// and plain values in the dashboard or a "vars" block. See docs/cloudflare.md.
+}

@@ -11,7 +11,7 @@ export default function GameThreadLinks({ games, abbreviation }) {
         const away = game.awayTeam_abbrev || "Away";
         const home = game.homeTeam_abbrev || "Home";
         return (
-          <Link
+          <Link prefetch={false}
             key={game.id}
             href={`/games/${game.id}#thread`}
             className="text-sm font-medium text-blue-700 hover:underline dark:text-blue-300"

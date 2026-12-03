@@ -15,7 +15,7 @@ export default function BoardThread({ thread }) {
   return (
     <article className="border-b border-gray-200 px-4 py-4 last:border-b-0 dark:border-gray-700">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <Link href={href} className="break-words font-bold text-green-700 hover:underline dark:text-green-400">
+        <Link prefetch={false} href={href} className="break-words font-bold text-green-700 hover:underline dark:text-green-400">
           {thread.title}
         </Link>
         {thread.number ? (
@@ -38,7 +38,7 @@ export default function BoardThread({ thread }) {
       {omitted > 0 && (
         <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">
           {omitted} {omitted === 1 ? "comment" : "comments"} omitted.{" "}
-          <Link href={href} className="font-medium text-blue-700 hover:underline dark:text-blue-300">
+          <Link prefetch={false} href={href} className="font-medium text-blue-700 hover:underline dark:text-blue-300">
             Click here to view.
           </Link>
         </p>
@@ -63,7 +63,7 @@ export default function BoardThread({ thread }) {
           ))}
         </div>
       )}
-      <Link href={href} className="mt-3 inline-block text-sm font-medium text-blue-700 hover:underline dark:text-blue-300">
+      <Link prefetch={false} href={href} className="mt-3 inline-block text-sm font-medium text-blue-700 hover:underline dark:text-blue-300">
         View thread
       </Link>
     </article>

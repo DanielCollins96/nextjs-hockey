@@ -1,0 +1,4 @@
+# https://developers.cloudflare.com/workers/static-assets/headers
+# Build output under /_next/static is content-hashed, so browsers can keep it forever.
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable

@@ -334,7 +334,7 @@ const Players = ({ playerId, stats: initialStats, person, awards: initialAwards,
                     if (!isNHLDataRow(row.original) || !row.original['team.id']) return teamName;
 
                     return (
-                        <Link
+                        <Link prefetch={false}
                             href={`${teamUrl(teamName, row.original['team.id'])}?season=${encodeURIComponent(row.original.season)}`}
                             className="text-blue-700 hover:underline visited:text-purple-700 dark:text-blue-300 dark:visited:text-purple-300"
                         >
@@ -540,7 +540,7 @@ const Players = ({ playerId, stats: initialStats, person, awards: initialAwards,
         return (
             <p className="text-center text-lg font-bold">
                 Player Not Found... Return{' '}
-                <Link href="/" className="text-blue-600 hover:text-blue-800">
+                <Link prefetch={false} href="/" className="text-blue-600 hover:text-blue-800">
                     Home
                 </Link>
             </p>
@@ -660,7 +660,7 @@ const Players = ({ playerId, stats: initialStats, person, awards: initialAwards,
                                     <p>
                                         <span className="font-semibold text-slate-900 dark:text-white">Team:</span>{' '}
                                         {currentTeamName && person?.currentTeamId ? (
-                                            <Link
+                                            <Link prefetch={false}
                                                 href={teamUrl(currentTeamName, person.currentTeamId)}
                                                 className="text-blue-700 hover:underline dark:text-blue-300"
                                             >
@@ -672,7 +672,7 @@ const Players = ({ playerId, stats: initialStats, person, awards: initialAwards,
                                         {hasDraftData(person?.draft_seasons) ? (
                                             <>
                                                 <span className="font-semibold text-slate-900 dark:text-white">Draft:</span>{' '}
-                                                <Link
+                                                <Link prefetch={false}
                                                     href={`/drafts/${person?.draft_seasons}`}
                                                     className="text-blue-700 hover:underline dark:text-blue-300"
                                                 >

@@ -21,7 +21,7 @@ export default function DraftList({drafts, currentYear, compact = false}) {
             const isCurrent = String(draft.draftYear) === String(currentYear)
 
             return (
-              <Link
+              <Link prefetch={false}
                 href={`/drafts/${draft.draftYear}`}
                 key={draft.draftYear}
                 aria-current={isCurrent ? 'page' : undefined}
@@ -63,7 +63,7 @@ export default function DraftList({drafts, currentYear, compact = false}) {
           const isCurrent = String(draft.draftYear) === String(currentYear)
 
           return (
-            <Link
+            <Link prefetch={false}
               href={`/drafts/${draft.draftYear}`}
               key={draft.draftYear}
               aria-current={isCurrent ? 'page' : undefined}

@@ -74,7 +74,7 @@ export default function LoginForm() {
         <div className="mb-3 text-xs">
           <p>
             Forgot your password?{" "}
-            <Link
+            <Link prefetch={false}
               href="/reset-password"
               className="font-bold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
             >
@@ -109,7 +109,7 @@ export default function LoginForm() {
           <div className="flex gap-1">
             <p className="text-sm">No Account?</p>
             <button className="inline-block align-baseline text-sm ">
-              <Link
+              <Link prefetch={false}
                 href="/signup"
                 className="font-bold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
               >

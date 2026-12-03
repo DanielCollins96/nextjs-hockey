@@ -66,7 +66,7 @@ export default function PlayersIndex({ players, searchTerm }) {
             header: 'Name',
             accessorKey: 'player_name',
             cell: ({ row }) => (
-                <Link
+                <Link prefetch={false}
                     href={playerUrl(row.original.player_name, row.original.playerId)}
                     className="text-blue-600 dark:text-blue-400 hover:underline"
                 >
@@ -86,7 +86,7 @@ export default function PlayersIndex({ players, searchTerm }) {
             cell: ({ row }) => {
                 if (row.original.team_id) {
                     return (
-                        <Link
+                        <Link prefetch={false}
                             href={teamUrl(row.original.team_name, row.original.team_id)}
                             className="text-blue-600 dark:text-blue-400 hover:underline"
                         >
@@ -219,11 +219,11 @@ export default function PlayersIndex({ players, searchTerm }) {
                         </button>
                     </form>
                     <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                        <Link href="/seasons" className="text-blue-600 dark:text-blue-400 hover:underline">
+                        <Link prefetch={false} href="/seasons" className="text-blue-600 dark:text-blue-400 hover:underline">
                             View Seasonal Stat Leaders
                         </Link>
                         <span className="px-2 text-gray-400">·</span>
-                        <Link href="/players/compare" className="text-blue-600 dark:text-blue-400 hover:underline">
+                        <Link prefetch={false} href="/players/compare" className="text-blue-600 dark:text-blue-400 hover:underline">
                             Compare players
                         </Link>
                     </p>

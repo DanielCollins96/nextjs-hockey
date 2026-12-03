@@ -1,4 +1,5 @@
-import Amplify, { API, graphqlOperation, Auth } from 'aws-amplify';
+import { API, graphqlOperation } from '@aws-amplify/api';
+import { Auth } from '@aws-amplify/auth';
 import { UseAuth } from '../contexts/Auth';
 import * as queries from '../src/graphql/queries';
 import { useQuery } from "react-query";

@@ -74,7 +74,7 @@ export default function ForumBoardPage() {
         path={`/forum/b/${slug}`}
       />
       <p className="text-sm text-gray-500 dark:text-gray-400">
-        <Link href="/forum" className="hover:underline">Forum</Link>
+        <Link prefetch={false} href="/forum" className="hover:underline">Forum</Link>
       </p>
       <h1 className="mt-2 text-3xl font-bold text-gray-950 dark:text-white">{board?.title}</h1>
       <p className="mt-2 text-gray-600 dark:text-gray-300">{board?.description}</p>

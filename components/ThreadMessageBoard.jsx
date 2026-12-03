@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { API, graphqlOperation } from "aws-amplify";
+import { API, graphqlOperation } from "@aws-amplify/api";
 import { useQuery } from "react-query";
 import { formatDistance } from "date-fns";
 import toast from "react-hot-toast";

@@ -89,7 +89,7 @@ export default function DraftByTeam({ team, draft, draftTeams }) {
     header: 'Year',
     accessorFn: (d) => d.draftYear,
     cell: ({ row }) => (
-      <Link
+      <Link prefetch={false}
         href={`/drafts/${row.original.draftYear}`}
         className="hover:text-blue-700 visited:text-purple-800"
       >
@@ -120,7 +120,7 @@ export default function DraftByTeam({ team, draft, draftTeams }) {
       accessorFn: (d) => d.playerName,
       cell: (props) =>
         props.row.original?.playerId ? (
-          <Link
+          <Link prefetch={false}
             className="whitespace-nowrap"
             href={playerUrl(props.row.original.playerName, props.row.original.playerId)}
           >
@@ -196,7 +196,7 @@ export default function DraftByTeam({ team, draft, draftTeams }) {
           <div className="border-b border-slate-200 p-3 dark:border-slate-700">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <Link
+                <Link prefetch={false}
                   href="/drafts?view=teams"
                   className="text-sm font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                 >
@@ -221,7 +221,7 @@ export default function DraftByTeam({ team, draft, draftTeams }) {
                     <p className="text-sm text-slate-600 dark:text-slate-300">
                       {allPlayers.length} picks across {years.length} drafts
                       {' · '}
-                      <Link
+                      <Link prefetch={false}
                         href={teamUrl(teamName, team.id)}
                         className="font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-400"
                       >
@@ -343,7 +343,7 @@ export default function DraftByTeam({ team, draft, draftTeams }) {
                   const pickCount = draft[String(draftYear)]?.length || 0
                   return (
                     <span className="inline-flex flex-wrap items-baseline gap-x-2">
-                      <Link
+                      <Link prefetch={false}
                         href={`/drafts/${draftYear}`}
                         className="hover:text-blue-700 dark:hover:text-blue-300"
                       >

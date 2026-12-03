@@ -15,7 +15,7 @@ function RankList({ threads, threadId }) {
           const score = thread.score || 0;
           return (
             <li key={thread.id}>
-              <Link
+              <Link prefetch={false}
                 href={threadPath(thread, POPULAR_SEARCH)}
                 title={thread.title}
                 aria-current={current ? "page" : undefined}
@@ -50,7 +50,7 @@ function NextCard({ thread, rank }) {
     );
   }
   return (
-    <Link href={threadPath(thread, POPULAR_SEARCH)} className="block rounded-md border border-gray-200 bg-white p-3 hover:border-blue-400 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-blue-500">
+    <Link prefetch={false} href={threadPath(thread, POPULAR_SEARCH)} className="block rounded-md border border-gray-200 bg-white p-3 hover:border-blue-400 dark:border-gray-700 dark:bg-gray-800 dark:hover:border-blue-500">
       <p className="text-[11px] font-bold uppercase tracking-wide text-blue-700 dark:text-blue-300">Next</p>
       <p className="mt-1 text-2xl font-bold tabular-nums leading-none text-gray-400 dark:text-gray-500">{rank}</p>
       {thread.image ? (

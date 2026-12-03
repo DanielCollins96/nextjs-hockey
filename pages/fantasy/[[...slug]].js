@@ -306,7 +306,7 @@ export default function FantasyPage({ players, season, availableSeasons, phase, 
           const label = row.original.teamAbbrev || row.original.teamName || "—";
           if (!row.original.teamId || !row.original.teamName) return label;
           return (
-            <Link href={teamUrl(row.original.teamName, row.original.teamId)} className={linkClass}>
+            <Link prefetch={false} href={teamUrl(row.original.teamName, row.original.teamId)} className={linkClass}>
               {label}
             </Link>
           );
@@ -320,7 +320,7 @@ export default function FantasyPage({ players, season, availableSeasons, phase, 
         size: 180,
         meta: { sticky: true, mobileSize: 120 },
         cell: ({ row }) => (
-          <Link
+          <Link prefetch={false}
             href={playerUrl(row.original.name, row.original.playerId)}
             className={linkClass}
             title={row.original.name}

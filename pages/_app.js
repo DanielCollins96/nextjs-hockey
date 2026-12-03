@@ -12,7 +12,11 @@ import {Toaster} from "react-hot-toast";
 import "../styles/globals.css";
 import "easymde/dist/easymde.min.css";
 
-import {Amplify} from "aws-amplify";
+import {Amplify} from "@aws-amplify/core";
+// Importing Auth and API registers them with Amplify before configure() runs.
+// The aws-amplify umbrella package also pulls in every other AWS category.
+import "@aws-amplify/auth";
+import "@aws-amplify/api";
 import config from "../aws-exports.js";
 Amplify.configure({
   ...config,

@@ -346,9 +346,9 @@ export default function ForumThread({ threadId, game = null, embedded = false })
     <div id="thread" className="space-y-4">
       {!embedded && (
         <p className="text-sm text-gray-500 dark:text-gray-400">
-          <Link href="/forum" className="hover:underline">Forum</Link>
+          <Link prefetch={false} href="/forum" className="hover:underline">Forum</Link>
           {" / "}
-          <Link href={`/forum/b/${thread.boardSlug}`} className="hover:underline">{board?.title || "Board"}</Link>
+          <Link prefetch={false} href={`/forum/b/${thread.boardSlug}`} className="hover:underline">{board?.title || "Board"}</Link>
         </p>
       )}
       {inPopular && (
@@ -359,7 +359,7 @@ export default function ForumThread({ threadId, game = null, embedded = false })
           <h2 className={`text-xl font-bold ${isForumDeleted(thread.body) ? "italic text-gray-500 dark:text-gray-400" : "text-gray-900 dark:text-gray-100"}`}>
             {isForumDeleted(thread.body) ? "Deleted" : thread.title}
           </h2>
-          <Link href={threadPath({ ...thread, number: threadNumber })} className="text-sm font-medium text-blue-700 hover:underline dark:text-blue-300">
+          <Link prefetch={false} href={threadPath({ ...thread, number: threadNumber })} className="text-sm font-medium text-blue-700 hover:underline dark:text-blue-300">
             Open thread
           </Link>
         </div>

@@ -1,5 +1,5 @@
 import { useQuery } from "react-query";
-import { API, graphqlOperation } from "aws-amplify";
+import { API, graphqlOperation } from "@aws-amplify/api";
 import toast from "react-hot-toast";
 
 import { UseAuth } from "../../contexts/Auth";

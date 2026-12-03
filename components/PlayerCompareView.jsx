@@ -80,7 +80,7 @@ function PlayerCard({
         />
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <Link
+            <Link prefetch={false}
               href={playerUrl(playerName, playerId)}
               className="text-lg font-bold leading-tight text-slate-950 hover:underline dark:text-white"
             >
@@ -105,7 +105,7 @@ function PlayerCard({
           </p>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             {currentTeam?.["team.name"] && currentTeam?.["team.id"] ? (
-              <Link
+              <Link prefetch={false}
                 href={teamUrl(currentTeam["team.name"], currentTeam["team.id"])}
                 className="text-blue-700 hover:underline dark:text-blue-300"
               >
@@ -135,7 +135,7 @@ function PlayerCard({
 function TeamValue({ team }) {
   if (team?.["team.name"] && team?.["team.id"]) {
     return (
-      <Link
+      <Link prefetch={false}
         href={teamUrl(team["team.name"], team["team.id"])}
         className="break-words leading-snug text-blue-700 hover:underline dark:text-blue-300"
       >
@@ -154,7 +154,7 @@ function DraftValue({ person }) {
 
   return (
     <span className="break-words leading-snug">
-      <Link
+      <Link prefetch={false}
         href={`/drafts/${person.draft_seasons}`}
         className="text-blue-700 hover:underline dark:text-blue-300"
       >
@@ -204,7 +204,7 @@ function CompareTable({ players, rows, numeric = false, loading = false }) {
             const name = side.person?.player_name || "Player";
             return (
               <div key={side.person.playerId} className="min-w-0 px-0.5 text-center">
-                <Link
+                <Link prefetch={false}
                   href={playerUrl(name, side.person.playerId)}
                   className="block text-xs font-bold leading-snug text-balance break-words text-slate-950 hover:underline sm:text-sm dark:text-white"
                 >

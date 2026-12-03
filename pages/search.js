@@ -42,7 +42,7 @@ export default function SearchPage({ query, players, teams }) {
             {teams.length > 0 ? (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {teams.map((team) => (
-                  <Link
+                  <Link prefetch={false}
                     key={team.id}
                     href={team.href}
                     className="flex items-center gap-3 rounded-md border border-gray-200 bg-white p-3 shadow-sm transition hover:border-blue-300 hover:shadow-md dark:border-gray-700 dark:bg-gray-800 dark:hover:border-blue-500"
@@ -104,7 +104,7 @@ export default function SearchPage({ query, players, teams }) {
                     {players.map((player) => (
                       <tr key={player.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
                         <td className="px-3 py-2">
-                          <Link href={player.href} className="font-medium text-blue-600 hover:underline dark:text-blue-400">
+                          <Link prefetch={false} href={player.href} className="font-medium text-blue-600 hover:underline dark:text-blue-400">
                             {player.name}
                           </Link>
                         </td>

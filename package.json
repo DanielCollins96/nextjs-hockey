@@ -11,9 +11,15 @@
     "build:fantasy-read-models": "node --env-file=.env.local scripts/build-fantasy-read-models.mjs",
     "build:fantasy-read-models:all": "node --env-file=.env.local scripts/build-fantasy-read-models.mjs --all",
     "test:api-replacement": "node scripts/run-api-replacement-tests.mjs",
-    "test:api-replacement:direct": "node --test tests/api-replacement.test.mjs"
+    "test:api-replacement:direct": "node --test tests/api-replacement.test.mjs",
+    "cf:build": "BUILD_TARGET=cloudflare opennextjs-cloudflare build",
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "cf:deploy": "npm run cf:build && node scripts/cf-strip-env.mjs && opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@aws-amplify/api": "^5.4.12",
+    "@aws-amplify/auth": "^5.6.12",
+    "@aws-amplify/core": "^5.8.12",
     "@aws-amplify/notifications": "^1.1.4",
     "@aws-amplify/ui-react": "^4.6.0",
     "@aws-sdk/client-rds-data": "^3.969.0",
@@ -33,9 +39,9 @@
     "easymde": "^2.15.0",
     "framer-motion": "^3.10.6",
     "namor": "^2.0.3",
-    "next": "15.5.18",
+    "next": "15.5.29",
     "p-limit": "^7.2.0",
-    "pg": "^8.11.0",
+    "pg": "^8.23.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.17.5",
@@ -51,13 +57,15 @@
     "yup": "^0.32.9"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
     "@tailwindcss/typography": "^0.5.7",
     "autoprefixer": "^10.4.12",
     "eslint": "8.57.1",
-    "eslint-config-next": "15.5.18",
+    "eslint-config-next": "15.5.29",
     "eslint-config-prettier": "^8.3.0",
     "postcss": "^8.4.16",
     "tailwindcss": "^3.1.8",
+    "wrangler": "^4.168.0",
     "yaml-loader": "^0.8.1"
   },
   "overrides": {

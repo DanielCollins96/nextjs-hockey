@@ -66,7 +66,7 @@ const Post = ({post, deletePost}) => {
             {post.threadLabel && (
                 <div className="mt-3 text-sm">
                     {post.threadLink ? (
-                        <Link href={post.threadLink} className="text-blue-600 dark:text-blue-400 hover:underline">
+                        <Link prefetch={false} href={post.threadLink} className="text-blue-600 dark:text-blue-400 hover:underline">
                             {post.threadLabel}
                         </Link>
                     ) : (

@@ -19,14 +19,14 @@ export default function ProfileButton({ onNavigate, className = "" }) {
                     <div className="flex flex-col">
                         <Menu.Item>
                             {({active}) => (
-                                <Link href="/messages" className={`px-3 py-2 text-left text-gray-800 dark:text-gray-100 ${active ? 'bg-gray-100 dark:bg-gray-700' : ''}`} onClick={onNavigate}>
+                                <Link prefetch={false} href="/messages" className={`px-3 py-2 text-left text-gray-800 dark:text-gray-100 ${active ? 'bg-gray-100 dark:bg-gray-700' : ''}`} onClick={onNavigate}>
                                     Messages
                                 </Link>
                             )}
                         </Menu.Item>
                         <Menu.Item>
                             {({active}) => (
-                                <Link href="/profile" className={`px-3 py-2 text-left font-medium text-gray-900 dark:text-white ${active ? 'bg-gray-100 dark:bg-gray-700' : ''}`} onClick={onNavigate}>
+                                <Link prefetch={false} href="/profile" className={`px-3 py-2 text-left font-medium text-gray-900 dark:text-white ${active ? 'bg-gray-100 dark:bg-gray-700' : ''}`} onClick={onNavigate}>
                                     My Account
                                 </Link>
                             )}

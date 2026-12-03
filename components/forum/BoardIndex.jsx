@@ -33,7 +33,7 @@ export default function BoardIndex({ boards, games = [] }) {
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <Link href={`/forum/b/${board.id}`} className="font-semibold text-gray-900 hover:text-blue-700 dark:text-gray-100 dark:hover:text-blue-300">
+                        <Link prefetch={false} href={`/forum/b/${board.id}`} className="font-semibold text-gray-900 hover:text-blue-700 dark:text-gray-100 dark:hover:text-blue-300">
                           {board.title}
                         </Link>
                         {isRecent(board.lastPostAt) && (
@@ -53,7 +53,7 @@ export default function BoardIndex({ boards, games = [] }) {
                       {board.lastPostTitle ? (
                         <>
                           {board.lastThreadId ? (
-                            <Link href={threadPath({ id: board.lastThreadId, number: board.lastThreadNumber, title: board.lastPostTitle })} className="block truncate text-sm font-medium text-gray-900 hover:text-blue-700 dark:text-gray-100 dark:hover:text-blue-300">
+                            <Link prefetch={false} href={threadPath({ id: board.lastThreadId, number: board.lastThreadNumber, title: board.lastPostTitle })} className="block truncate text-sm font-medium text-gray-900 hover:text-blue-700 dark:text-gray-100 dark:hover:text-blue-300">
                               {board.lastPostTitle}
                             </Link>
                           ) : (
