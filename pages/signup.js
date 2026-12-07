@@ -1,8 +1,8 @@
+import { Auth } from "../lib/amplify-client";
 import { useContext, useState } from 'react';
 import * as Yup from 'yup';
 import { useForm } from "react-hook-form";
 import { useRouter } from 'next/router';
-import { Auth } from '@aws-amplify/auth';
 import Link from 'next/link'
 import { FaSpinner } from "react-icons/fa";
 import { UseAuth } from '../contexts/Auth';

@@ -52,9 +52,24 @@ Instead of deploying from a laptop you can connect the GitHub repo in the dashbo
   server SDK is left out of Cloudflare builds: it mostly doesn't run under workerd and
   added about 3 MB. Server errors show up in Workers Logs (observability is on).
 - **Amplify** is imported from `@aws-amplify/core`, `/auth` and `/api` instead of the
-  `aws-amplify` umbrella package, which pulled every AWS category into the worker.
+  `aws-amplify` umbrella package, which pulled every AWS category into the worker. In the
+  browser it isn't part of `_app`: pages that need it import `lib/amplify-client.js`, and
+  code on every page calls `loadAmplify()` from `lib/amplify.js`.
 - **Worker size:** about 2.6 MiB compressed. The Free plan allows 3 MiB and Paid allows 10 MiB.
   Check with `npx wrangler deploy --dry-run --outdir /tmp/cf-dry` after adding big dependencies.
+
+## Edge page cache
+
+Cloudflare doesn't cache what a Worker returns, so `wrangler.jsonc` points `main` at
+`cloudflare/worker.js`, which wraps OpenNext's worker and caches pages itself with the
+Cache API. It follows the `Cache-Control` each page sets through `lib/http-cache.js`:
+fresh for `s-maxage`, then served stale while it re-renders for `stale-while-revalidate`.
+Responses carry `x-edge-cache: HIT | STALE | MISS | BYPASS`.
+
+- Cache entries are keyed by the deploy's version id, so a deploy starts with an empty cache.
+- `/games` also keys on the `hocke_tz` cookie, since it picks "today" from it.
+- Each Cloudflare data center keeps its own copy. Nothing is cached on `*.workers.dev`.
+- To turn it off without a deploy, set the worker variable `EDGE_PAGE_CACHE` to `off`.
 
 ## Postgres (optional)
 
