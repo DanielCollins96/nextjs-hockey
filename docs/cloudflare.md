@@ -1,8 +1,9 @@
 # Hosting on Cloudflare Workers (OpenNext)
 
 hocke.ca runs as a Cloudflare Worker built with [OpenNext](https://opennext.js.org/cloudflare).
-Production deploys are manual: run `npm run cf:deploy` from a checkout of `main`. Pushing to
-GitHub does not deploy to Cloudflare.
+Every push to `main` deploys to production through GitHub Actions
+(`.github/workflows/cloudflare.yml`), and every pull request runs the same build as a check.
+See [Automatic deploys](#automatic-deploys).
 
 The Vercel build is kept as a fallback and is unchanged: everything Cloudflare-specific is
 gated behind `BUILD_TARGET=cloudflare`, which only the `cf:*` scripts set. See
@@ -36,9 +37,25 @@ npm run cf:deploy    # build, strip baked-in .env values, deploy to Cloudflare
    domains on every deploy, so the site goes live on them straight away. The hocke.ca DNS
    zone must be on Cloudflare, and any existing A/CNAME records for those names deleted first.
 
-Instead of deploying from a laptop you can connect the GitHub repo in the dashboard
-(Workers Builds) with build command `npm run cf:build` and deploy command
-`npx opennextjs-cloudflare deploy`.
+## Automatic deploys
+
+`.github/workflows/cloudflare.yml` runs `npm run cf:build` on pull requests and
+`npm run cf:deploy` on every push to `main` (merges included, Dependabot's too). You can also
+start a deploy by hand from the Actions tab (Cloudflare → Run workflow).
+
+It needs two repository secrets (GitHub → Settings → Secrets and variables → Actions):
+
+- `CLOUDFLARE_ACCOUNT_ID`: shown by `npx wrangler whoami`.
+- `CLOUDFLARE_API_TOKEN`: create one at dash.cloudflare.com → My Profile → API Tokens →
+  Create Token → "Edit Cloudflare Workers" template, limited to this account and the
+  hocke.ca zone.
+
+The workflow only builds and uploads the worker. Runtime secrets (`READ_MODEL_*`, AWS keys)
+stay on the worker, set with `wrangler secret put`, and survive deploys. CI has no `.env`
+files, so nothing from them gets baked in.
+
+`npm run cf:deploy` from a laptop still works for a one-off deploy, but the next push to
+`main` replaces it with whatever `main` holds.
 
 ## Why things are set up this way
 

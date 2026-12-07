@@ -110,6 +110,6 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy
 
-Production (hocke.ca) runs on Cloudflare Workers via OpenNext. Deploy with `npm run cf:deploy`;
+Production (hocke.ca) runs on Cloudflare Workers via OpenNext. Every push to `main` deploys it through GitHub Actions;
 setup, secrets, limits and how to fall back to Vercel are in [docs/cloudflare.md](docs/cloudflare.md).
 The Vercel build still works unchanged as a fallback.
