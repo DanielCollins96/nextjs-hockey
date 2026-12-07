@@ -1,7 +1,8 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	// Built by `npm run cf:build` (also run by cf:preview and cf:deploy).
-	"main": ".open-next/worker.js",
+	// Wraps .open-next/worker.js (built by `npm run cf:build`) with the edge page
+	// cache. See cloudflare/worker.js.
+	"main": "cloudflare/worker.js",
 	"name": "nextjs-hockey",
 	"compatibility_date": "2026-11-23",
 	// nodejs_compat gives pg, the AWS SDK and Sentry the Node APIs they need, and
@@ -12,6 +13,11 @@
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
+	},
+	// Deploy version id: cloudflare/worker.js keys cached pages by it, so a deploy
+	// never serves HTML that points at the previous build's JS.
+	"version_metadata": {
+		"binding": "CF_VERSION_METADATA"
 	},
 	"services": [
 		{
