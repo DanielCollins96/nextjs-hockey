@@ -7,14 +7,13 @@ import { PAGE_CACHE, setPageCache } from "../../../lib/http-cache";
 import {
   canonicalComparePath,
   compareQueryIds,
-  MAX_COMPARE_PLAYERS,
   normalizeCompareSlugs,
   samePlayerRedirect,
   uniquePlayerIds,
 } from "../../../lib/player-compare";
 import { loadPlayerProfile } from "../../../lib/player-data";
 import { careerTotals, isGoaliePosition } from "../../../lib/player-stats";
-import { compareHref, playerUrl } from "../../../lib/routes";
+import { compareHref } from "../../../lib/routes";
 import { usePlayerDetails } from "../../../lib/usePlayerDetails";
 
 function buildSide(person, details) {
@@ -86,45 +85,14 @@ export default function PlayerComparePage({ people = [], ids = [], canonicalPath
         path={canonicalPath}
       />
 
-      <main className="mx-auto max-w-7xl px-2 py-3 sm:px-3">
-        <div className="mb-4">
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            <Link prefetch={false} href="/players" className="text-blue-700 hover:underline dark:text-blue-300">
-              Players
-            </Link>
-            {players[0] && (
-              <>
-                <span className="px-1.5">/</span>
-                <Link prefetch={false}
-                  href={playerUrl(players[0].person.player_name, players[0].person.playerId)}
-                  className="text-blue-700 hover:underline dark:text-blue-300"
-                >
-                  {names[0]}
-                </Link>
-              </>
-            )}
-            <span className="px-1.5">/</span>
-            Compare
-          </p>
-          <h1 className="mt-1 text-2xl font-bold sm:text-3xl">
-            {hasMatchup ? titleNames : "Compare Players"}
-          </h1>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
-            <p>
-              Search up to {MAX_COMPARE_PLAYERS} players, then share this page URL to keep the matchup.
-              Similar profile matches appear after you pick a player.
-            </p>
-            {hasMatchup && (
-              <button
-                type="button"
-                onClick={() => goToPlayers(players.map((side) => side.person).reverse())}
-                className="font-semibold text-blue-700 hover:underline dark:text-blue-300"
-              >
-                Reverse order
-              </button>
-            )}
-          </div>
-        </div>
+      <main className="mx-auto max-w-6xl px-3 py-4 sm:px-4">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
+          <Link prefetch={false} href="/players" className="hover:underline">
+            Players
+          </Link>
+          <span className="px-1.5">/</span>
+          Compare
+        </p>
 
         <PlayerCompareView
           players={players}
@@ -139,6 +107,7 @@ export default function PlayerComparePage({ people = [], ids = [], canonicalPath
           onRemovePlayer={(index) => {
             goToPlayers(players.filter((_, playerIndex) => playerIndex !== index).map((side) => side.person));
           }}
+          onReverseOrder={() => goToPlayers(players.map((side) => side.person).reverse())}
         />
       </main>
     </div>

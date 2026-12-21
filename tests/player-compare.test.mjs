@@ -4,6 +4,11 @@ import {
   awardCounts,
   canonicalComparePath,
   careerCompareRows,
+  formatCompareSeason,
+  isNhlSeasonInProgress,
+  playoffCareerCompareRows,
+  regularCareerCompareRows,
+  teamAbbrevFromName,
   compareQueryIds,
   compareWinner,
   compareWinners,
@@ -203,6 +208,25 @@ test('same-position compare uses matching columns; mixed positions stay separate
   assert.ok(seasonCompareColumns(false).some((column) => column.key === 'toi'));
   assert.ok(seasonCompareColumns(true).some((column) => column.key === 'savePct'));
   assert.ok(careerCompareRows(false).some((row) => row.key === 'toi'));
+  assert.deepEqual(regularCareerCompareRows(false).map((row) => row.key), [
+    'points',
+    'games',
+    'goals',
+    'assists',
+    'plusMinus',
+    'pim',
+    'toi',
+  ]);
+  assert.deepEqual(playoffCareerCompareRows(false).map((row) => row.key), [
+    'playoffPoints',
+    'playoffGames',
+    'playoffGoals',
+    'playoffAssists',
+  ]);
+  assert.equal(formatCompareSeason(20262027), '2026-27');
+  assert.equal(teamAbbrevFromName('Anaheim Ducks'), 'ANA');
+  assert.equal(isNhlSeasonInProgress(20262027, new Date(2026, 11, 20)), true);
+  assert.equal(isNhlSeasonInProgress(20252026, new Date(2026, 11, 20)), false);
 });
 
 test('seasonCellValue reads regular-season keys from aggregated rows', () => {

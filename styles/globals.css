@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Tailwind 3.1 has no overflow-x-clip. Clip hides sideways overflow without breaking sticky. */
+.overflow-x-clip {
+  overflow-x: clip;
+}
+
 
 :root {
     --amplify-primary-color: #ff6347;

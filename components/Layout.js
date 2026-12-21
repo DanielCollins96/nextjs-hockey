@@ -4,7 +4,7 @@ import GamesBanner from './GamesBanner';
 
 export default function Layout ({children, title = 'hocke.ca'}) {
     return (
-        <div className="bg-white dark:bg-gray-900 transition-colors w-full overflow-x-hidden">
+        <div className="bg-white dark:bg-gray-900 transition-colors w-full overflow-x-clip">
             <Head>
                 <link rel="icon" href="/favicon.ico" sizes="any" />
                 <link rel="icon" type="image/svg+xml" href="/images/ice-hockey-puck.svg" />
@@ -15,7 +15,7 @@ export default function Layout ({children, title = 'hocke.ca'}) {
             </div>
             <Header />
             <div className="md:ml-32">
-            <main className="min-h-screen dark:text-white overflow-x-hidden">
+            <main className="min-h-screen dark:text-white overflow-x-clip">
             { children }
             </main>
             <footer className="p-4 text-center dark:text-white">
