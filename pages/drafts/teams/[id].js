@@ -395,7 +395,7 @@ export async function getServerSideProps({ params, res }) {
   let draftTeams = []
   if (teamsResult.status === 'fulfilled') {
     draftTeams = teamsResult.value?.teams || []
-    setPageCache(res, PAGE_CACHE.stable)
+    setPageCache(res, PAGE_CACHE.daily)
   } else {
     console.log(teamsResult.reason)
     setPageCache(res, PAGE_CACHE.error)

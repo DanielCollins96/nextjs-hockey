@@ -282,7 +282,7 @@ export async function getServerSideProps({ params, res }) {
     let draftYears = []
     if (yearsResult.status === 'fulfilled') {
       draftYears = yearsResult.value?.years || []
-      setPageCache(res, PAGE_CACHE.stable)
+      setPageCache(res, PAGE_CACHE.daily)
     } else {
       console.log(yearsResult.reason)
       setPageCache(res, PAGE_CACHE.error)
