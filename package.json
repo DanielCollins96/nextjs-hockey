@@ -35,7 +35,7 @@
     "@tiptap/starter-kit": "^2.27.3",
     "aws-amplify": "^5.2.1",
     "date-fns": "^2.24.0",
-    "dompurify": "^3.4.16",
+    "dompurify": "^3.5.0",
     "easymde": "^2.15.0",
     "framer-motion": "^3.10.6",
     "namor": "^2.0.3",
